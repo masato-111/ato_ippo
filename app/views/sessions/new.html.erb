@@ -1,0 +1,8 @@
+<h1>ログイン</h1>
+<%= form_with url: session_path, class: "card" do |f| %>
+  <%= f.label :email_address, "メールアドレス" %>
+  <%= f.email_field :email_address, required: true, autocomplete: "username" %>
+  <%= f.label :password, "パスワード" %>
+  <%= f.password_field :password, required: true, autocomplete: "current-password" %>
+  <%= f.submit "ログイン" %>
+<% end %>

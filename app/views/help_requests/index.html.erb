@@ -1,0 +1,11 @@
+<h1>リクエスト掲示板</h1>
+<p><%= link_to "やってみたいことをリクエストする", new_help_request_path, class: "button" %></p>
+<% if @help_requests.empty? %><p>公開中のリクエストはまだありません。</p><% end %>
+<% @help_requests.each do |help_request| %>
+  <article class="card">
+    <h3><%= link_to help_request.title, help_request %></h3>
+    <p><%= help_request.user.nickname %>さん・<%= category_label(help_request.category) %></p>
+    <ul class="facts"><% help_request.barriers.each do |b| %><li><%= Barrier::LABELS[b] %></li><% end %></ul>
+    <p>提案 <%= help_request.proposals.count(&:approved?) %>件</p>
+  </article>
+<% end %>

@@ -1,0 +1,20 @@
+<h1>登録</h1>
+<%= form_with model: @user, url: registration_path, class: "card" do |f| %>
+  <%= render "shared/errors", record: @user %>
+  <fieldset>
+    <legend>使い方</legend>
+    <label class="chip"><%= f.radio_button :role, "student", checked: !@user.provider? %> 機会を探す（高校生・大学生）</label>
+    <label class="chip"><%= f.radio_button :role, "provider" %> 機会を提供する</label>
+  </fieldset>
+  <%= f.label :nickname, "ニックネーム（公開されます。本名は書かないでください）" %>
+  <%= f.text_field :nickname, required: true, maxlength: 20 %>
+  <%= f.label :organization_name, "団体名（提供者のみ）" %>
+  <%= f.text_field :organization_name %>
+  <%= f.label :email_address, "メールアドレス（公開されません）" %>
+  <%= f.email_field :email_address, required: true, autocomplete: "username" %>
+  <%= f.label :password, "パスワード（8文字以上）" %>
+  <%= f.password_field :password, required: true, minlength: 8, autocomplete: "new-password" %>
+  <%= f.label :password_confirmation, "パスワード（確認）" %>
+  <%= f.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+  <%= f.submit "登録する" %>
+<% end %>

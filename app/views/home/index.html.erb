@@ -1,0 +1,12 @@
+<h1>やりたいことを、環境のせいで諦めない。</h1>
+<p>「やってみたい」と「壁」を選ぶと、今の自分でも参加できる機会が見つかります。登録しなくても探せます。</p>
+
+<%= form_with url: opportunities_path, method: :get, class: "card" do |f| %>
+  <%= f.label :category, "何に挑戦してみたい？" %>
+  <%= f.select :category, category_options, include_blank: "まだ決まっていない" %>
+  <%= render "shared/barriers", name: "barriers[]", selected: [] %>
+  <%= f.submit "一歩目を探す", name: nil %>
+<% end %>
+
+<p><%= link_to "やってみたいことをリクエストする", new_help_request_path, class: "button" %></p>
+<p><%= link_to "誰かのリクエストを応援する", help_requests_path, class: "button" %></p>

@@ -1,0 +1,20 @@
+<article class="card">
+  <h3><%= proposal.title %></h3>
+  <p>提案者：<%= proposal.provider.organization_name %>（運営確認済み）</p>
+  <ul class="facts">
+    <li><%= cost_label(proposal.cost) %></li>
+    <li><%= proposal.online? ? "オンライン" : "対面" %></li>
+    <li><%= proposal.duration_minutes %>分</li>
+    <li><%= proposal.schedule %></li>
+  </ul>
+  <%= simple_format h(proposal.description) %>
+  <% if owner %>
+    <% if proposal.offered? %>
+      <%= button_to "この提案に参加する", accept_proposal_path(proposal), method: :patch %>
+    <% else %>
+      <p><strong>参加方法</strong><br><%= proposal.join_info %></p>
+      <%= button_to "参加した", attend_proposal_path(proposal), method: :patch if proposal.accepted? %>
+    <% end %>
+  <% end %>
+  <p><%= link_to "問題を通報する", new_report_path(type: "Proposal", id: proposal.id) %></p>
+</article>

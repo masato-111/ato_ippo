@@ -1,0 +1,29 @@
+ja:
+  activerecord:
+    models:
+      opportunity: 機会
+      help_request: リクエスト
+      proposal: 提案
+    attributes:
+      user:
+        nickname: ニックネーム
+        email_address: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        organization_name: 団体名
+      opportunity: &post
+        title: タイトル
+        body: 補足
+        description: 内容
+        category: カテゴリー
+        requirements: 参加条件
+        cost: 費用
+        location: 場所
+        duration_minutes: 所要時間
+        schedule: 参加できる時期
+        join_info: 参加方法
+        barriers: 壁
+      help_request: *post
+      proposal: *post
+      report:
+        reason: 通報内容

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "Shopify.ruby-lsp",
+    "ms-vscode-remote.remote-wsl",
+    "GitHub.vscode-pull-request-github"
+  ]
+}

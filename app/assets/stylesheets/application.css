@@ -1,0 +1,21 @@
+:root { --ink: #1d2b36; --main: #0b6b5d; --line: #cfd8dc; --soft: #eef6f4; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 16px/1.7 system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+a { color: var(--main); }
+h1 { font-size: 1.5rem; line-height: 1.4; }
+.site-header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.logo { font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.card { display: block; margin: 16px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.card h3 { margin: 0 0 8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; padding: 0; list-style: none; }
+.facts li { padding: 0 8px; border-radius: 4px; background: var(--soft); }
+.flash { padding: 8px 16px; border-radius: 8px; background: var(--soft); }
+.flash.alert { background: #fdecea; }
+label { display: block; margin-top: 16px; }
+fieldset { margin: 16px 0; padding: 0; border: 0; }
+.chip { display: inline-block; margin: 8px 8px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+input[type=text], input[type=email], input[type=password], input[type=number], input[type=datetime-local], select, textarea { width: 100%; padding: 10px; border: 1px solid #78909c; border-radius: 6px; font: inherit; }
+button, input[type=submit], .button { display: inline-block; margin-top: 16px; padding: 10px 20px; border: 0; border-radius: 8px; background: var(--main); color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+button.link { margin: 0; padding: 4px 0; background: none; color: var(--main); text-decoration: underline; }

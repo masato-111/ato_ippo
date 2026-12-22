@@ -1,0 +1,8 @@
+<h1>問題を通報する</h1>
+<p>対象：<%= @reportable.title %></p>
+<%= form_with model: @report, url: reports_path(type: params[:type], id: params[:id]), class: "card" do |f| %>
+  <%= render "shared/errors", record: @report %>
+  <%= f.label :reason, "何がありましたか？" %>
+  <%= f.text_area :reason, rows: 4, required: true %>
+  <%= f.submit "通報する" %>
+<% end %>

@@ -1,0 +1,11 @@
+<article class="card">
+  <h3><%= link_to opportunity.title, opportunity_path(opportunity, help_request_id: local_assigns[:help_request_id]) %></h3>
+  <ul class="facts">
+    <li><%= cost_label(opportunity.cost) %></li>
+    <li><%= opportunity.online? ? "オンライン" : opportunity.location %></li>
+    <li><%= opportunity.duration_minutes %>分</li>
+    <% if opportunity.beginner_ok? %><li>初心者歓迎</li><% end %>
+    <% if opportunity.transport_support? %><li>交通費支援あり</li><% end %>
+  </ul>
+  <p>参加条件：<%= opportunity.requirements %></p>
+</article>
