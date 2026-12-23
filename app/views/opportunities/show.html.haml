@@ -1,0 +1,24 @@
+%h1= @opportunity.title
+= render "opportunities/facts", opportunity: @opportunity
+= simple_format h(@opportunity.description)
+
+%dl.table
+  %dt 日時
+  %dd= @opportunity.starts_at&.strftime("%Y年%-m月%-d日 %H:%M") || "応募後に相談"
+  %dt 所要時間
+  %dd #{@opportunity.duration_minutes}分
+  %dt 場所
+  %dd= @opportunity.online? ? "オンライン" : @opportunity.location
+  %dt 費用
+  %dd= cost_label(@opportunity.cost)
+  %dt 参加条件
+  %dd= @opportunity.requirements
+  %dt 提供
+  %dd #{@opportunity.provider.organization_name}（運営確認済み）
+
+- if @entry
+  %p.flash 応募状況：#{status_label(@entry)}
+- elsif Current.user.nil? || Current.user.student?
+  .action-bar
+    = button_to "応募する", opportunity_entries_path(@opportunity), params: { help_request_id: params[:help_request_id] }, class: "wide"
+%p.note= link_to "問題を通報する", new_report_path(type: "Opportunity", id: @opportunity.id)

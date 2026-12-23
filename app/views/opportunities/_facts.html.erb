@@ -1,7 +1,0 @@
-<ul class="facts">
-  <li class="<%= "good" if opportunity.cost.zero? %>"><%= cost_label(opportunity.cost) %></li>
-  <li class="<%= "good" if opportunity.online? %>"><%= opportunity.online? ? "オンライン" : opportunity.location %></li>
-  <li><%= opportunity.duration_minutes %>分</li>
-  <% if opportunity.beginner_ok? %><li class="good">初心者歓迎</li><% end %>
-  <% if opportunity.transport_support? %><li class="good">交通費支援あり</li><% end %>
-</ul>

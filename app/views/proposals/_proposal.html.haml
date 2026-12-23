@@ -1,0 +1,19 @@
+%article.card
+  %h3= proposal.title
+  %p 提案者：#{proposal.provider.organization_name}（運営確認済み）
+  %ul.facts
+    %li{ class: ("good" if proposal.cost.zero?) }= cost_label(proposal.cost)
+    %li{ class: ("good" if proposal.online?) }= proposal.online? ? "オンライン" : "対面"
+    %li #{proposal.duration_minutes}分
+    %li= proposal.schedule
+  = simple_format h(proposal.description)
+  - if owner
+    - if proposal.offered?
+      = button_to "この提案に参加する", accept_proposal_path(proposal), method: :patch
+    - else
+      %p
+        %strong 参加方法
+        %br
+        = proposal.join_info
+      = button_to "参加した", attend_proposal_path(proposal), method: :patch if proposal.accepted?
+  %p= link_to "問題を通報する", new_report_path(type: "Proposal", id: proposal.id)

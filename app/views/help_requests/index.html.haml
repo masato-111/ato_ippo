@@ -1,0 +1,23 @@
+%h1 リクエスト掲示板
+%p みんなの「やってみたい」が集まっています。
+%p= link_to "リクエストする", new_help_request_path, class: "button"
+
+%nav.tabs{ "aria-label": "カテゴリー" }
+  = link_to "すべて", help_requests_path, "aria-current": (params[:category].blank? ? "true" : nil)
+  - Category::LABELS.each do |key, label|
+    = link_to label, help_requests_path(category: key), "aria-current": (params[:category] == key ? "true" : nil)
+
+- if @help_requests.empty?
+  .empty
+    %h2 ここにはまだリクエストがありません
+    %p 最初の一歩を書いてみませんか。
+- @help_requests.each do |help_request|
+  - count = help_request.proposals.count(&:approved?)
+  %article.listing
+    .when= icon help_request.category
+    %div
+      %h3= link_to help_request.title, help_request
+      %ul.facts
+        - help_request.barriers.each do |b|
+          %li= Barrier::LABELS[b]
+      %p.note #{help_request.user.nickname}さん／#{count.zero? ? "提案を待っています" : "提案が#{count}件"}

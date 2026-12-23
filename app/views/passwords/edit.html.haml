@@ -1,0 +1,7 @@
+%h1 新しいパスワード
+= form_with url: password_path(params[:token]), method: :put, class: "card" do |f|
+  = f.label :password, "新しいパスワード（8文字以上）"
+  = f.password_field :password, required: true, minlength: 8, autocomplete: "new-password"
+  = f.label :password_confirmation, "新しいパスワード（確認）"
+  = f.password_field :password_confirmation, required: true, autocomplete: "new-password"
+  = f.submit "変更する"
