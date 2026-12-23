@@ -1,0 +1,8 @@
+%ul.facts
+  %li{ class: ("good" if opportunity.cost.zero?) }= cost_label(opportunity.cost)
+  %li{ class: ("good" if opportunity.online?) }= opportunity.online? ? "オンライン" : opportunity.location
+  %li #{opportunity.duration_minutes}分
+  - if opportunity.beginner_ok?
+    %li.good 初心者歓迎
+  - if opportunity.transport_support?
+    %li.good 交通費支援あり

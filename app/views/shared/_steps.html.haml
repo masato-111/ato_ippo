@@ -1,0 +1,13 @@
+-# done: 終わった歩数（1〜4）
+.progress
+  %p.remaining
+    - if done >= StepHelper::STEPS.size
+      参加できました
+    - else
+      あと
+      %strong= StepHelper::STEPS.size - done
+      歩
+  %ol.stairs
+    - StepHelper::STEPS.each.with_index(1) do |label, number|
+      %li{ class: ("done" if number <= done) }
+        %span= label

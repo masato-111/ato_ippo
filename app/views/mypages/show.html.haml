@@ -1,0 +1,57 @@
+%h1 #{Current.user.nickname}さんのマイページ
+- if Current.user.student?
+  %h2 自分のリクエスト
+  - if @help_requests.empty?
+    .empty
+      %h3 最初の一歩を始めましょう
+      %p やってみたいことと壁を選ぶだけです。
+      = link_to "リクエストする", new_help_request_path, class: "button"
+  - @help_requests.each do |r|
+    %article.panel
+      %h3= link_to r.title, r
+      - if r.rejected?
+        %p.note このリクエストは公開されませんでした。
+      - else
+        = render "shared/steps", done: steps_done(r)
+
+  %h2 届いた提案
+  - if @proposals.empty?
+    %p まだありません。提案が届くとここに表示されます。
+  - @proposals.each do |proposal|
+    = render "proposals/proposal", proposal: proposal, owner: true
+
+  %h2 応募した機会
+  - if @entries.empty?
+    %p
+      まだありません。
+      = link_to "機会を探す", opportunities_path
+  - @entries.each do |entry|
+    .card
+      %p #{entry.opportunity.title}：#{status_label(entry)}
+      - unless entry.applied?
+        %p
+          %strong 参加方法
+          %br
+          = entry.opportunity.join_info
+      = button_to "参加した", attend_entry_path(entry), method: :patch if entry.accepted?
+- else
+  - if Current.user.verified_provider?
+    %p= link_to "機会を掲載する", new_opportunity_path, class: "button"
+  - elsif Current.user.provider?
+    %p.flash 運営が団体を確認しています。確認後に投稿できます。
+
+  %h2 届いた応募
+  - @received_entries.each do |entry|
+    .card
+      %p #{entry.opportunity.title}：#{entry.user.nickname}さん（#{status_label(entry)}）
+      = button_to "受け入れる", accept_entry_path(entry), method: :patch if entry.applied?
+
+  %h2 掲載した機会
+  %ul
+    - @opportunities.each do |o|
+      %li #{o.title}（#{review_label(o)}）
+
+  %h2 送った提案
+  %ul
+    - @sent_proposals.each do |p|
+      %li #{p.title}（#{review_label(p)}・#{status_label(p)}）

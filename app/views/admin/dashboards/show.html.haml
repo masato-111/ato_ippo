@@ -1,0 +1,29 @@
+%h1 管理
+%p.card
+  機会実現率：
+  %strong #{@rate}%
+
+%h2 確認待ちの提供者
+- @providers.each do |user|
+  .card
+    %p #{user.organization_name}（#{user.email_address}）
+    = button_to "確認済みにする", admin_verify_user_path(user), method: :patch
+
+%h2 審査待ちの投稿
+- @posts.each do |post|
+  .card
+    %p #{post.model_name.human}：#{post.title}
+    %dl
+      - post.attributes.slice("body", "description", "requirements", "cost", "schedule", "location", "join_info").compact_blank.each do |key, value|
+        %dt= post.class.human_attribute_name(key)
+        %dd= value
+    = button_to "公開する", admin_review_path(type: post.class.name, id: post.id), method: :patch, params: { decision: "approve" }
+    = button_to "公開しない", admin_review_path(type: post.class.name, id: post.id), method: :patch, params: { decision: "reject" }, class: "link"
+
+%h2 未対応の通報
+- @reports.each do |report|
+  .card
+    %p #{report.reportable.model_name.human}：#{report.reportable.title}
+    %p= report.reason
+    = button_to "投稿を非公開にする", admin_review_path(type: report.reportable_type, id: report.reportable_id), method: :patch, params: { decision: "reject" }
+    = button_to "対応済みにする", admin_resolve_report_path(report), method: :patch, class: "link"

@@ -60,3 +60,5 @@ group :test do
 end
 
 gem "rails-i18n", "~> 8.1"
+
+gem "haml", "~> 7.2.2"

@@ -1,0 +1,27 @@
+%h1 参加できる機会
+%details.panel.filter{ open: @opportunities.empty? && @barriers.empty? && params[:category].blank? }
+  %summary 条件を変える
+  = form_with url: opportunities_path, method: :get do |f|
+    = render "shared/categories", name: "category", selected: params[:category], legend: "やってみたいこと", blank: "すべて"
+    = render "shared/barriers", name: "barriers[]", selected: @barriers
+    = f.label :max_minutes, "使える時間"
+    - minutes = [ [ "30分まで", 30 ], [ "60分まで", 60 ], [ "90分まで", 90 ] ]
+    = f.select :max_minutes, options_for_select(minutes, params[:max_minutes]), include_blank: "指定なし"
+    = f.submit "この条件で探す", name: nil, class: "wide"
+
+%ul.facts{ "aria-label": "いまの条件" }
+  - if category_label(params[:category])
+    %li= category_label(params[:category])
+  - @barriers.each do |b|
+    %li= Barrier::LABELS[b]
+
+- if @opportunities.any?
+  %p
+    %strong #{@opportunities.size}件
+    見つかりました。
+  = render @opportunities
+- else
+  .empty
+    %h2 条件に合う機会は、まだありません
+    %p リクエストすると、この条件に合う提案を受け取れます。
+    = link_to "この条件でリクエストする", new_help_request_path(category: params[:category], barriers: @barriers), class: "button"

@@ -1,0 +1,10 @@
+-# name: 送信するパラメーター名, selected: 選択済みの壁
+%fieldset
+  %legend
+    何が壁になっている？
+    %small いくつでも選べます
+  .choices
+    - Barrier::LABELS.each do |key, label|
+      %label.choice
+        = check_box_tag name, key, selected.include?(key), id: "barrier_#{key}"
+        %span= label
