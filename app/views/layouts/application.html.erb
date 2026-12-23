@@ -3,26 +3,35 @@
   <head>
     <title><%= content_for(:title) || "あと一歩。" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&display=swap">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
   <body>
     <header class="site-header">
-      <%= link_to "あと一歩。", root_path, class: "logo" %>
-      <nav>
-        <%= link_to "機会", opportunities_path %>
-        <%= link_to "リクエスト", help_requests_path %>
-        <% if Current.user %>
-          <%= link_to "マイページ", mypage_path %>
-          <%= link_to "管理", admin_root_path if Current.user.admin? %>
-          <%= button_to "ログアウト", session_path, method: :delete, class: "link" %>
-        <% else %>
-          <%= link_to "ログイン", new_session_path %>
-          <%= link_to "登録", new_registration_path %>
-        <% end %>
-      </nav>
+      <div class="site-header-inner">
+        <%= link_to "あと一歩。", root_path, class: "logo" %>
+        <nav class="main-nav" aria-label="メイン">
+          <%= render "shared/nav_link", label: "ホーム", path: root_path, icon_name: :home %>
+          <%= render "shared/nav_link", label: "さがす", path: opportunities_path, icon_name: :search %>
+          <%= render "shared/nav_link", label: "掲示板", path: help_requests_path, icon_name: :board %>
+          <%= render "shared/nav_link", label: "マイページ", path: mypage_path, icon_name: :user %>
+        </nav>
+        <div class="account">
+          <% if Current.user %>
+            <%= link_to "管理", admin_root_path if Current.user.admin? %>
+            <%= button_to "ログアウト", session_path, method: :delete, class: "link" %>
+          <% else %>
+            <%= link_to "ログイン", new_session_path %>
+            <%= link_to "登録", new_registration_path, class: "button small" %>
+          <% end %>
+        </div>
+      </div>
     </header>
     <main>
       <% if notice %><div class="flash" role="status"><%= notice %></div><% end %>

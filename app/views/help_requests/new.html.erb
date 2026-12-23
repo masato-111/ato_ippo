@@ -1,12 +1,13 @@
 <h1>やってみたいことをリクエストする</h1>
-<%= form_with model: @help_request, class: "card" do |f| %>
+<p>選ぶだけでほとんど終わります。</p>
+<%= form_with model: @help_request, class: "panel" do |f| %>
   <%= render "shared/errors", record: @help_request %>
   <%= f.label :title, "やってみたいこと" %>
   <%= f.text_field :title, required: true, maxlength: 100, placeholder: "例：お金をかけずにアプリを作ってみたい" %>
-  <%= f.label :category, "いちばん近いもの" %><%= f.select :category, category_options %>
+  <%= render "shared/categories", name: "help_request[category]", selected: @help_request.category, legend: "いちばん近いもの" %>
   <%= render "shared/barriers", name: "help_request[barriers][]", selected: @help_request.barriers %>
   <%= f.label :body, "補足（任意）" %>
   <%= f.text_area :body, rows: 4 %>
-  <p>学校名・本名・連絡先は書かないでください。</p>
-  <%= f.submit "リクエストする" %>
+  <p class="note">学校名・本名・連絡先は書かないでください。</p>
+  <%= f.submit "リクエストする", class: "wide" %>
 <% end %>

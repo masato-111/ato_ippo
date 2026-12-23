@@ -1,7 +1,12 @@
 <%# name: 送信するパラメーター名, selected: 選択済みの壁 %>
 <fieldset>
-  <legend>何が壁になっている？（いくつでも）</legend>
-  <% Barrier::LABELS.each do |key, label| %>
-    <label class="chip"><%= check_box_tag name, key, selected.include?(key), id: "barrier_#{key}" %> <%= label %></label>
-  <% end %>
+  <legend>何が壁になっている？<small>いくつでも選べます</small></legend>
+  <div class="choices">
+    <% Barrier::LABELS.each do |key, label| %>
+      <label class="choice">
+        <%= check_box_tag name, key, selected.include?(key), id: "barrier_#{key}" %>
+        <span><%= label %></span>
+      </label>
+    <% end %>
+  </div>
 </fieldset>

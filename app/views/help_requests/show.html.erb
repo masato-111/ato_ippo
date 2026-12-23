@@ -1,7 +1,8 @@
 <h1><%= @help_request.title %></h1>
-<p><%= @help_request.user.nickname %>さん・<%= category_label(@help_request.category) %><% if @owner %>・<%= review_label(@help_request) %><% end %></p>
+<p class="note"><%= @help_request.user.nickname %>さん／<%= category_label(@help_request.category) %></p>
 <ul class="facts"><% @help_request.barriers.each do |b| %><li><%= Barrier::LABELS[b] %></li><% end %></ul>
 <%= simple_format h(@help_request.body) %>
+<% if @owner && !@help_request.rejected? %><%= render "shared/steps", done: steps_done(@help_request) %><% end %>
 
 <% if @owner %>
   <h2>今すぐ参加できる機会</h2>
@@ -13,7 +14,7 @@
 <% end %>
 
 <h2>届いた提案</h2>
-<% if @proposals.empty? %><p>まだありません。</p><% end %>
+<% if @proposals.empty? %><p>まだありません。届くとここに表示されます。</p><% end %>
 <% @proposals.each do |proposal| %>
   <%= render "proposals/proposal", proposal: proposal, owner: @owner %>
 <% end %>

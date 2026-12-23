@@ -2,7 +2,7 @@ class MypagesController < ApplicationController
   def show
     user = Current.user
     if user.student?
-      @help_requests = user.help_requests.order(created_at: :desc)
+      @help_requests = user.help_requests.includes(:proposals, :entries).order(created_at: :desc)
       @proposals = Proposal.approved.where(help_request: user.help_requests).includes(:provider, :help_request)
       @entries = user.entries.includes(:opportunity)
     else

@@ -2,8 +2,8 @@
   <h3><%= proposal.title %></h3>
   <p>提案者：<%= proposal.provider.organization_name %>（運営確認済み）</p>
   <ul class="facts">
-    <li><%= cost_label(proposal.cost) %></li>
-    <li><%= proposal.online? ? "オンライン" : "対面" %></li>
+    <li class="<%= "good" if proposal.cost.zero? %>"><%= cost_label(proposal.cost) %></li>
+    <li class="<%= "good" if proposal.online? %>"><%= proposal.online? ? "オンライン" : "対面" %></li>
     <li><%= proposal.duration_minutes %>分</li>
     <li><%= proposal.schedule %></li>
   </ul>
