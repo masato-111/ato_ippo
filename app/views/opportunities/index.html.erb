@@ -1,19 +1,27 @@
 <h1>参加できる機会</h1>
-<%= form_with url: opportunities_path, method: :get, class: "card" do |f| %>
-  <%= f.label :category, "カテゴリー" %>
-  <%= f.select :category, options_for_select(category_options, params[:category]), include_blank: "すべて" %>
-  <%= f.label :max_minutes, "使える時間" %>
-  <%= f.select :max_minutes, options_for_select([ [ "30分まで", 30 ], [ "60分まで", 60 ], [ "90分まで", 90 ] ], params[:max_minutes]), include_blank: "指定なし" %>
-  <%= render "shared/barriers", name: "barriers[]", selected: @barriers %>
-  <%= f.submit "絞り込む", name: nil %>
-<% end %>
+<details class="panel filter" <%= "open" if @opportunities.empty? && @barriers.empty? && params[:category].blank? %>>
+  <summary>条件を変える</summary>
+  <%= form_with url: opportunities_path, method: :get do |f| %>
+    <%= render "shared/categories", name: "category", selected: params[:category], legend: "やってみたいこと", blank: "すべて" %>
+    <%= render "shared/barriers", name: "barriers[]", selected: @barriers %>
+    <%= f.label :max_minutes, "使える時間" %>
+    <%= f.select :max_minutes, options_for_select([ [ "30分まで", 30 ], [ "60分まで", 60 ], [ "90分まで", 90 ] ], params[:max_minutes]), include_blank: "指定なし" %>
+    <%= f.submit "この条件で探す", name: nil, class: "wide" %>
+  <% end %>
+</details>
+
+<ul class="facts" aria-label="いまの条件">
+  <% if category_label(params[:category]) %><li><%= category_label(params[:category]) %></li><% end %>
+  <% @barriers.each do |b| %><li><%= Barrier::LABELS[b] %></li><% end %>
+</ul>
 
 <% if @opportunities.any? %>
-  <p><%= @opportunities.size %>件見つかりました。</p>
+  <p><strong><%= @opportunities.size %>件</strong>見つかりました。</p>
   <%= render @opportunities %>
 <% else %>
-  <div class="card">
-    <p>条件に合う機会は、まだありません。リクエストすると、提供者から提案を受け取れます。</p>
+  <div class="empty">
+    <h2>条件に合う機会は、まだありません</h2>
+    <p>リクエストすると、この条件に合う提案を受け取れます。</p>
     <%= link_to "この条件でリクエストする", new_help_request_path(category: params[:category], barriers: @barriers), class: "button" %>
   </div>
 <% end %>

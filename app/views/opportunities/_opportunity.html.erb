@@ -1,11 +1,14 @@
-<article class="card">
-  <h3><%= link_to opportunity.title, opportunity_path(opportunity, help_request_id: local_assigns[:help_request_id]) %></h3>
-  <ul class="facts">
-    <li><%= cost_label(opportunity.cost) %></li>
-    <li><%= opportunity.online? ? "オンライン" : opportunity.location %></li>
-    <li><%= opportunity.duration_minutes %>分</li>
-    <% if opportunity.beginner_ok? %><li>初心者歓迎</li><% end %>
-    <% if opportunity.transport_support? %><li>交通費支援あり</li><% end %>
-  </ul>
-  <p>参加条件：<%= opportunity.requirements %></p>
+<article class="listing">
+  <div class="when">
+    <% if opportunity.starts_at %>
+      <strong><%= opportunity.starts_at.strftime("%-m/%-d") %></strong><span><%= opportunity.starts_at.strftime("%H:%M") %></span>
+    <% else %>
+      <span>日時は<br>相談</span>
+    <% end %>
+  </div>
+  <div>
+    <h3><%= link_to opportunity.title, opportunity_path(opportunity, help_request_id: local_assigns[:help_request_id]) %></h3>
+    <%= render "opportunities/facts", opportunity: opportunity %>
+    <p class="note"><%= opportunity.provider.organization_name %>／対象：<%= opportunity.requirements %></p>
+  </div>
 </article>

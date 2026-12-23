@@ -1,11 +1,28 @@
 <h1>リクエスト掲示板</h1>
-<p><%= link_to "やってみたいことをリクエストする", new_help_request_path, class: "button" %></p>
-<% if @help_requests.empty? %><p>公開中のリクエストはまだありません。</p><% end %>
+<p>みんなの「やってみたい」が集まっています。</p>
+<p><%= link_to "リクエストする", new_help_request_path, class: "button" %></p>
+
+<nav class="tabs" aria-label="カテゴリー">
+  <%= link_to "すべて", help_requests_path, "aria-current": (params[:category].blank? ? "true" : nil) %>
+  <% Category::LABELS.each do |key, label| %>
+    <%= link_to label, help_requests_path(category: key), "aria-current": (params[:category] == key ? "true" : nil) %>
+  <% end %>
+</nav>
+
+<% if @help_requests.empty? %>
+  <div class="empty">
+    <h2>ここにはまだリクエストがありません</h2>
+    <p>最初の一歩を書いてみませんか。</p>
+  </div>
+<% end %>
 <% @help_requests.each do |help_request| %>
-  <article class="card">
-    <h3><%= link_to help_request.title, help_request %></h3>
-    <p><%= help_request.user.nickname %>さん・<%= category_label(help_request.category) %></p>
-    <ul class="facts"><% help_request.barriers.each do |b| %><li><%= Barrier::LABELS[b] %></li><% end %></ul>
-    <p>提案 <%= help_request.proposals.count(&:approved?) %>件</p>
+  <% count = help_request.proposals.count(&:approved?) %>
+  <article class="listing">
+    <div class="when"><%= icon help_request.category %></div>
+    <div>
+      <h3><%= link_to help_request.title, help_request %></h3>
+      <ul class="facts"><% help_request.barriers.each do |b| %><li><%= Barrier::LABELS[b] %></li><% end %></ul>
+      <p class="note"><%= help_request.user.nickname %>さん／<%= count.zero? ? "提案を待っています" : "提案が#{count}件" %></p>
+    </div>
   </article>
 <% end %>
