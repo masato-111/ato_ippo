@@ -1,6 +1,10 @@
+- content_for :title, "リクエスト掲示板"
 %h1 リクエスト掲示板
-%p みんなの「やってみたい」が集まっています。
-%p= link_to "リクエストする", new_help_request_path, class: "button"
+- if Current.user&.provider?
+  %p ゲストの「やってみたい」です。届けられそうなものを開いて、提案してください。
+- else
+  %p みんなの「やってみたい」が集まっています。
+  %p= link_to "リクエストする", new_help_request_path, class: "button"
 
 %nav.tabs{ "aria-label": "カテゴリー" }
   = link_to "すべて", help_requests_path, "aria-current": (params[:category].blank? ? "true" : nil)
@@ -11,13 +15,4 @@
   .empty
     %h2 ここにはまだリクエストがありません
     %p 最初の一歩を書いてみませんか。
-- @help_requests.each do |help_request|
-  - count = help_request.proposals.count(&:approved?)
-  %article.listing
-    .when= icon help_request.category
-    %div
-      %h3= link_to help_request.title, help_request
-      %ul.facts
-        - help_request.barriers.each do |b|
-          %li= Barrier::LABELS[b]
-      %p.note #{help_request.user.nickname}さん／#{count.zero? ? "提案を待っています" : "提案が#{count}件"}
+= render partial: "help_requests/help_request", collection: @help_requests

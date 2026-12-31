@@ -21,7 +21,7 @@ class HelpRequestsController < ApplicationController
   def create
     @help_request = Current.user.help_requests.new(help_request_params)
     if @help_request.save
-      redirect_to @help_request, notice: "受け付けました。運営の確認後に公開されます。"
+      redirect_to @help_request, notice: "いちについて！リクエストを受け付けました。運営の確認後に公開されます。"
     else
       render :new, status: :unprocessable_content
     end

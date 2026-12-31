@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_063058) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_060000) do
   create_table "entries", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "opportunity_id", null: false
@@ -47,12 +47,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_063058) do
     t.string "location"
     t.boolean "transport_support", default: false, null: false
     t.boolean "beginner_ok", default: false, null: false
-    t.integer "duration_minutes", null: false
+    t.integer "duration_minutes"
     t.datetime "starts_at"
     t.text "join_info"
     t.integer "review_status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "external_url"
+    t.string "organizer"
+    t.datetime "apply_by"
+    t.date "checked_on"
+    t.index ["external_url"], name: "index_opportunities_on_external_url"
     t.index ["provider_id"], name: "index_opportunities_on_provider_id"
   end
 

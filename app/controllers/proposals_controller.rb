@@ -18,12 +18,12 @@ class ProposalsController < ApplicationController
 
   def accept
     my_proposals.offered.find(params[:id]).accepted!
-    redirect_to mypage_path, notice: "提案を選びました。参加方法を確認してください。", status: :see_other
+    redirect_to mypage_path, notice: "よーい！提案を選びました。参加方法を確認してください。", status: :see_other
   end
 
   def attend
     my_proposals.accepted.find(params[:id]).attended!
-    redirect_to mypage_path, notice: "参加を記録しました。", status: :see_other
+    redirect_to mypage_path, notice: "ドン！参加を記録しました。", status: :see_other
   end
 
   private

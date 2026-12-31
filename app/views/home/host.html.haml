@@ -1,0 +1,24 @@
+%section.hero
+  %div
+    %h1
+      よーいドンを、
+      %br
+      そろえる人へ。
+    %p ゲストがスタートラインに立つための機会を、「やってみたい」を見て提案してください。
+  = render "shared/hero_art"
+
+- unless Current.user.verified_provider?
+  %p.flash 運営が団体を確認しています。確認が済むと、提案と掲載ができるようになります。
+
+%section
+  %h2 届いているリクエスト
+  - if @help_requests.empty?
+    %p 公開中のリクエストはまだありません。先に機会を掲載しておくと、条件の合うゲストに表示されます。
+  = render partial: "help_requests/help_request", collection: @help_requests
+  %p= link_to "すべてのリクエストを見る", help_requests_path
+
+- if Current.user.verified_provider?
+  %section
+    %h2 届けられることが決まっているとき
+    %p 講座や相談などを掲載すると、条件の合うゲストが応募できます。
+    = link_to "機会を掲載する", new_opportunity_path, class: "button"

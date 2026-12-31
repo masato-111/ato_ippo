@@ -1,9 +1,8 @@
 -# done: 終わった歩数（1〜4）
 .progress
   %p.remaining
-    - if done >= StepHelper::STEPS.size
-      参加できました
-    - else
+    %span.call= step_call(done)
+    - if done < StepHelper::STEPS.size
       あと
       %strong= StepHelper::STEPS.size - done
       歩

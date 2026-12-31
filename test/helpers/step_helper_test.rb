@@ -20,4 +20,8 @@ class StepHelperTest < ActionView::TestCase
     proposal.attended!
     assert_equal 4, steps_done(help_request.reload)
   end
+
+  test "歩数に合わせて掛け声が変わる" do
+    assert_equal %w[いちについて いちについて よーい ドン！], (1..4).map { |done| step_call(done) }
+  end
 end

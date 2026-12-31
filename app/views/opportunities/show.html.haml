@@ -1,23 +1,41 @@
+- content_for :title, @opportunity.title
 %h1= @opportunity.title
 = render "opportunities/facts", opportunity: @opportunity
 = simple_format h(@opportunity.description)
 
 %dl.table
   %dt 日時
-  %dd= @opportunity.starts_at&.strftime("%Y年%-m月%-d日 %H:%M") || "応募後に相談"
+  %dd= @opportunity.starts_at&.strftime("%Y年%-m月%-d日 %H:%M") || (@opportunity.external? ? "いつでも" : "応募後に相談")
+  - if @opportunity.apply_by
+    %dt 申込締切
+    %dd= @opportunity.apply_by.strftime("%Y年%-m月%-d日 %H:%M")
   %dt 所要時間
-  %dd #{@opportunity.duration_minutes}分
+  %dd= duration_label(@opportunity)
   %dt 場所
   %dd= @opportunity.online? ? "オンライン" : @opportunity.location
   %dt 費用
   %dd= cost_label(@opportunity.cost)
   %dt 参加条件
   %dd= @opportunity.requirements
-  %dt 提供
-  %dd #{@opportunity.provider.organization_name}（運営確認済み）
+  - if @opportunity.external?
+    %dt 主催
+    %dd= @opportunity.organizer
+  - else
+    %dt ホスト
+    %dd #{@opportunity.provider.organization_name}（運営確認済み）
+
+- if @opportunity.external?
+  .action-bar
+    = link_to "公式サイトを見る", @opportunity.external_url, class: "button wide", target: "_blank", rel: "noopener noreferrer"
+  %p.note
+    公開されている情報をもとに、よーいドンが紹介しています（#{@opportunity.checked_on.strftime("%Y年%-m月%-d日")}確認）。
+    主催者とは関係ありません。申し込みと最新の情報は公式サイトで確認してください。
 
 - if @entry
   %p.flash 応募状況：#{status_label(@entry)}
+- elsif @opportunity.external?
+  - if Current.user&.student?
+    = button_to "マイページの予定に入れる", opportunity_entries_path(@opportunity), params: { help_request_id: params[:help_request_id] }, class: "button secondary"
 - elsif Current.user.nil? || Current.user.student?
   .action-bar
     = button_to "応募する", opportunity_entries_path(@opportunity), params: { help_request_id: params[:help_request_id] }, class: "wide"

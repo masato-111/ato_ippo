@@ -1,3 +1,4 @@
+- content_for :title, "ログイン"
 %h1 ログイン
 = form_with url: session_path, class: "card" do |f|
   = f.label :email_address, "メールアドレス"
@@ -5,3 +6,10 @@
   = f.label :password, "パスワード"
   = f.password_field :password, required: true, autocomplete: "current-password"
   = f.submit "ログイン"
+
+-# 開発中だけ出る近道。本番では表示されない
+- if Rails.env.development?
+  %h2 練習用ログイン
+  .demo
+    - { "ゲスト" => "student", "ホスト" => "provider", "管理者" => "admin" }.each do |label, name|
+      = button_to "#{label}で入る", session_path, params: { email_address: "#{name}@example.com", password: "password" }, class: "button secondary"

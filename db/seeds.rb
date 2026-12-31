@@ -13,6 +13,7 @@ provider = seed_user("provider@example.com", nickname: "星野", role: :provider
 [
   { title: "宇宙開発の仕事を知るオンライン交流会", category: "science", cost: 0, online: true, beginner_ok: true, duration_minutes: 45 },
   { title: "はじめてのWebサイト制作", category: "programming", cost: 0, online: true, beginner_ok: true, duration_minutes: 60 },
+  { title: "留学生と話すオンライン英会話カフェ", category: "language", cost: 0, online: true, beginner_ok: true, duration_minutes: 45 },
   { title: "研究室見学（東京）", category: "science", cost: 1000, online: false, location: "東京都", beginner_ok: false, duration_minutes: 90 }
 ].each do |attrs|
   provider.opportunities.find_or_create_by!(title: attrs[:title]) do |o|

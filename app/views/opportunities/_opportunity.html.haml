@@ -3,6 +3,11 @@
     - if opportunity.starts_at
       %strong= opportunity.starts_at.strftime("%-m/%-d")
       %span= opportunity.starts_at.strftime("%H:%M")
+    - elsif opportunity.external?
+      %span
+        いつ
+        %br
+        でも
     - else
       %span
         日時は
@@ -11,4 +16,4 @@
   %div
     %h3= link_to opportunity.title, opportunity_path(opportunity, help_request_id: local_assigns[:help_request_id])
     = render "opportunities/facts", opportunity: opportunity
-    %p.note #{opportunity.provider.organization_name}／対象：#{opportunity.requirements}
+    %p.note #{opportunity.organizer_name}／対象：#{opportunity.requirements}
