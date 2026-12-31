@@ -1,4 +1,5 @@
-%h1 #{Current.user.nickname}さんのマイページ
+- content_for :title, "マイページ"
+%h1 #{Current.user.nickname}さんの#{Current.user.provider? ? "ホストページ" : "マイページ"}
 - if Current.user.student?
   %h2 自分のリクエスト
   - if @help_requests.empty?
@@ -32,7 +33,10 @@
         %p
           %strong 参加方法
           %br
-          = entry.opportunity.join_info
+          - if entry.opportunity.external?
+            = link_to "公式サイトで確認・申し込む", entry.opportunity.external_url, target: "_blank", rel: "noopener noreferrer"
+          - else
+            = entry.opportunity.join_info
       = button_to "参加した", attend_entry_path(entry), method: :patch if entry.accepted?
 - else
   - if Current.user.verified_provider?
@@ -40,18 +44,26 @@
   - elsif Current.user.provider?
     %p.flash 運営が団体を確認しています。確認後に投稿できます。
 
-  %h2 届いた応募
+  %h2 ゲストから届いた応募
+  - if @received_entries.empty?
+    %p まだありません。
   - @received_entries.each do |entry|
     .card
       %p #{entry.opportunity.title}：#{entry.user.nickname}さん（#{status_label(entry)}）
       = button_to "受け入れる", accept_entry_path(entry), method: :patch if entry.applied?
 
   %h2 掲載した機会
+  - if @opportunities.empty?
+    %p まだありません。
   %ul
     - @opportunities.each do |o|
       %li #{o.title}（#{review_label(o)}）
 
   %h2 送った提案
+  - if @sent_proposals.empty?
+    %p
+      まだありません。
+      = link_to "リクエストを見る", help_requests_path
   %ul
     - @sent_proposals.each do |p|
       %li #{p.title}（#{review_label(p)}・#{status_label(p)}）

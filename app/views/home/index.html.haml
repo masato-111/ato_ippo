@@ -1,12 +1,10 @@
 %section.hero
   %div
     %h1
-      やりたいことを、
+      よーいドンを、
       %br
-      環境のせいで
-      %br
-      諦めない。
-    %p 「やってみたい」と「壁」を選ぶと、今の自分でも参加できる機会が見つかります。
+      そろえよう。
+    %p 住む場所や家庭の事情で、スタートの位置は変わってしまう。同じスタートラインに立つまでの「あと一歩」を、ここで見つけよう。
   = render "shared/hero_art"
 
 = form_with url: opportunities_path, method: :get, class: "panel" do |f|
@@ -14,6 +12,19 @@
   = render "shared/barriers", name: "barriers[]", selected: []
   = f.submit "一歩目を探す", name: nil, class: "wide"
   %p.note 登録しなくても探せます。
+
+%section
+  %h2 参加までの流れ
+  %ol.calls
+    %li
+      %strong いちについて
+      %span やってみたいことと、壁を選ぶ
+    %li
+      %strong よーい
+      %span 今の自分でも参加できる機会とつながる
+    %li
+      %strong ドン！
+      %span 参加して、最初の一歩を踏み出す
 
 - if @opportunities.any?
   %section
@@ -27,6 +38,9 @@
     %p やってみたいことをリクエストすると、大学生や団体から具体的な提案が届きます。
     = link_to "リクエストする", new_help_request_path, class: "button"
   %div
-    %h2 応援したいとき
-    %p 掲示板を見て、あなたや団体が提供できる機会を提案できます。
-    = link_to "掲示板を見る", help_requests_path, class: "button secondary"
+    %h2 機会を届けたいとき
+    %p ホストになると、講座や相談を掲載したり、リクエストに提案したりできます。
+    - if Current.user
+      = link_to "掲示板を見る", help_requests_path, class: "button secondary"
+    - else
+      = link_to "ホストとして登録する", new_registration_path(role: "provider"), class: "button secondary"

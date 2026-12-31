@@ -1,6 +1,6 @@
 %article.card
   %h3= proposal.title
-  %p 提案者：#{proposal.provider.organization_name}（運営確認済み）
+  %p ホスト：#{proposal.provider.organization_name}（運営確認済み）
   %ul.facts
     %li{ class: ("good" if proposal.cost.zero?) }= cost_label(proposal.cost)
     %li{ class: ("good" if proposal.online?) }= proposal.online? ? "オンライン" : "対面"

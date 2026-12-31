@@ -8,7 +8,7 @@
         %span
           = icon key
           = label
-  - if local_assigns[:blank]
-    %label.choice
-      = radio_button_tag name, "", selected.blank?, id: "category_blank"
-      %span= blank
+    - if local_assigns[:blank]
+      %label.choice.tile
+        = radio_button_tag name, "", selected.blank?, id: "category_blank"
+        %span= blank

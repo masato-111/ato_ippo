@@ -1,3 +1,4 @@
+- content_for :title, @help_request.title
 %h1= @help_request.title
 %p.note #{@help_request.user.nickname}さん／#{category_label(@help_request.category)}
 %ul.facts
@@ -12,9 +13,9 @@
   - if @matches.any?
     = render partial: "opportunities/opportunity", collection: @matches, locals: { help_request_id: @help_request.id }
   - else
-    %p 条件に合う機会を運営と提供者が探しています。
+    %p 条件に合う機会を運営とホストが探しています。
 
-%h2 届いた提案
+%h2 ホストからの提案
 - if @proposals.empty?
   %p まだありません。届くとここに表示されます。
 - @proposals.each do |proposal|

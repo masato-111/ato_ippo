@@ -1,3 +1,4 @@
+- content_for :title, "通報する"
 %h1 問題を通報する
 %p 対象：#{@reportable.title}
 = form_with model: @report, url: reports_path(type: params[:type], id: params[:id]), class: "card" do |f|

@@ -62,3 +62,5 @@ end
 gem "rails-i18n", "~> 8.1"
 
 gem "haml", "~> 7.2.2"
+
+gem "pg", "~> 1.7", :group => :production

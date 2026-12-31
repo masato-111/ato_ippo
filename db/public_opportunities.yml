@@ -1,0 +1,154 @@
+# 公開情報から集めた機会。2026年12月26日に確認
+# 直したら bin/rails opportunities:import をもう一度実行する（同じURLとタイトルは上書き）
+# starts_at / apply_by は日本時間。duration がなければ「自分のペース」と表示される
+
+- title: 高校生のキャリア祭（交通費の補助あり）
+  category: career
+  organizer: 認定NPO法人キッズドア
+  url: https://prtimes.com/main/html/rd/p/000000150.000100140.html
+  description: いろいろな分野で働く社会人の話を聞き、進路や生き方を考えるイベントです。午前（10:00〜12:30）と午後（13:30〜16:00）があり、両方に参加できます。各回54名の先着順。交通費は往復2,000円まで補助されます。
+  requirements: 高校生世代
+  location: 東京都墨田区（両国駅から徒歩5分）
+  transport_support: true
+  beginner_ok: true
+  duration: 150
+  starts_at: 2027-01-17 10:00
+  apply_by: 2027-01-12 23:59
+
+- title: 全国の仕事と出会う「ニッポンまるごとキャリアRPG」
+  category: career
+  organizer: 地方人材還流促進事業（厚生労働省委託）
+  url: https://www.kokuchpro.com/event/fc76ce3a9dc3190cbfa1c62775f30980
+  description: ゲーム風のオンライン会場を歩きながら、全国の自治体の人から仕事や暮らしの話を聞けます。終了時刻は、同じページに15時と16時の両方の記載があるため、公式ページで確認してください。
+  requirements: 大学生、35歳以下の社会人
+  online: true
+  beginner_ok: true
+  duration: 240
+  starts_at: 2027-01-16 11:00
+  apply_by: 2027-01-14 23:59
+
+- title: 日本語を学ぶ海外の人とのオンライン交流会
+  category: language
+  organizer: 特定非営利活動法人 日中交流支援協会
+  url: https://activo.jp/articles/88568
+  description: 海外にいる日本語学習者と、Zoomを使ってグループで話します。会話は日本語なので、外国語が話せなくても参加できます。先着5名です。
+  requirements: 高校生・大学生・専門学生
+  online: true
+  beginner_ok: true
+  duration: 60
+  starts_at: 2027-01-16 20:00
+
+- title: 東大の金曜特別講座「古代インドの言語と仏教」
+  category: study
+  organizer: 東京大学教養学部
+  url: https://high-school.c.u-tokyo.ac.jp/lecture_time/2026w.html
+  description: 東京大学の先生の講義を、質疑応答も含めてオンラインで受けられます。
+  requirements: 高校生は、学校が東大と協定を結んでいることが条件です。先生に手続きを頼んでください
+  online: true
+  duration: 90
+  starts_at: 2027-01-15 17:30
+
+- title: 東大の金曜特別講座「方程式の解はいくつある？」
+  category: science
+  organizer: 東京大学教養学部
+  url: https://high-school.c.u-tokyo.ac.jp/lecture_time/2026w.html
+  description: 楕円曲線と、数学の懸賞問題「BSD予想」についての講義です。質疑応答も含めてオンラインで受けられます。
+  requirements: 高校生は、学校が東大と協定を結んでいることが条件です。先生に手続きを頼んでください
+  online: true
+  duration: 90
+  starts_at: 2027-01-29 17:30
+
+- title: 天文講演会　太陽観測衛星「ひので」の20年
+  category: science
+  organizer: ギャラクシティ（東京都足立区）
+  url: https://www.city.adachi.tokyo.jp/bunka/galaxy/20270130hinode.html
+  description: 太陽を20年間観測し続けている衛星「ひので」の研究成果を、ドームで聞けます。電話か窓口で事前に申し込みます。当日の整理券も50名分あります。
+  requirements: どなたでも（中学生以下は保護者同伴）
+  location: 東京都足立区（西新井駅から徒歩3分）
+  beginner_ok: true
+  duration: 60
+  starts_at: 2027-01-30 18:00
+  apply_by: 2027-01-29 20:00
+
+- title: 高校生のための科学の日　展示室の無料開放
+  category: science
+  organizer: FUJIなごや科学館
+  url: https://www.ncsm.city.nagoya.jp/visit/visitors_guide/information/2027/131_1.html
+  description: 科学館の常設展示室が無料になる日です。開館は9:30〜17:00（入館は16:30まで）。特別展は対象外で、プラネタリウムは別料金です。
+  requirements: 対象の詳細は公式ページで確認
+  location: 名古屋市
+  beginner_ok: true
+  starts_at: 2027-01-31 09:30
+
+- title: ハーバード大学のプログラミング入門「CS50」日本語版
+  category: programming
+  organizer: CS50.jp
+  url: https://cs50.jp/
+  description: コンピューターの考え方から、C、Python、Web開発までを学べる本格的な講座です。未経験でも始められますが、内容はしっかりめです。
+  requirements: なし
+  online: true
+  beginner_ok: true
+
+- title: スライドで学ぶプログラミング入門「Progate」
+  category: programming
+  organizer: Progate
+  url: https://progate.com/
+  description: スライドを読んで、ブラウザの中でコードを書きながら学べます。無料会員で学べるのは基礎レベルまでです。全部のレッスンを使うには有料会員になる必要があります。
+  requirements: 会員登録が必要
+  online: true
+  beginner_ok: true
+
+- title: 大学の先生などの動画講座「gacco」
+  category: study
+  organizer: gacco
+  url: https://gacco.org/course/
+  description: いろいろな分野の講座を動画で学べるサイトです。会員登録は無料です。講座ごとに受講できる期間や料金が違うことがあるので、申し込む前に確認してください。
+  requirements: 会員登録が必要
+  online: true
+
+- title: 30分の大学講義「ナノ炭素材料・グラフェン」
+  category: science
+  organizer: 夢ナビ（徳島大学 永瀬雅夫先生）
+  url: https://talk.yumenavi.info/archives/2581?site=pled
+  description: 次世代の半導体の材料として期待される「グラフェン」について、大学の先生が30分で話す動画です。
+  requirements: なし
+  online: true
+  beginner_ok: true
+  duration: 30
+
+- title: 30分の大学講義「AI/IoTがつくる新たな海藻養殖」
+  category: study
+  organizer: 夢ナビ（琉球大学 瀬名波出先生）
+  url: https://talk.yumenavi.info/archives/2679?site=m
+  description: 二酸化炭素を使って海藻を育てる技術について、大学の先生が30分で話す動画です。工学部で何を研究するのかを知るきっかけになります。
+  requirements: なし
+  online: true
+  beginner_ok: true
+  duration: 30
+
+- title: 奨学金がもらえるか試せる「進学資金シミュレーター」
+  category: study
+  organizer: 日本学生支援機構（JASSO）
+  url: https://www.jasso.go.jp/shogakukin/oyakudachi/shogakukin-simulator.html
+  description: 奨学金の対象になりそうか、進学にいくらかかるかを大まかに試算できます。結果は目安なので、申し込む前に学校の先生に確認してください。
+  requirements: なし（生徒・学生向けの入力画面あり）
+  online: true
+  beginner_ok: true
+
+- title: 500以上の仕事をのぞける「job tag」
+  category: work
+  organizer: 厚生労働省
+  url: https://shigoto.mhlw.go.jp/User/personaluse
+  description: 仕事の内容を動画や文章で知り、興味や価値観から自分に合いそうな仕事を探せます。働く体験そのものではありませんが、最初の一歩に使えます。
+  requirements: なし
+  online: true
+  beginner_ok: true
+
+- title: ラジオ講座が聞ける「NHKゴガク」アプリ
+  category: language
+  organizer: NHK
+  url: https://apps.apple.com/jp/app/id1039263781
+  description: 英語など8つの言語のラジオ講座を、放送の翌週の月曜日から1週間聞けます。リンク先はiPhone版です。
+  requirements: スマートフォンが必要
+  online: true
+  beginner_ok: true

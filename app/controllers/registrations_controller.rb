@@ -2,7 +2,7 @@ class RegistrationsController < ApplicationController
   allow_unauthenticated_access
 
   def new
-    @user = User.new
+    @user = User.new(role: params[:role] == "provider" ? :provider : :student)
   end
 
   def create

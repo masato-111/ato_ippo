@@ -1,0 +1,9 @@
+- count = help_request.proposals.count(&:approved?)
+%article.listing
+  .when= icon help_request.category
+  %div
+    %h3= link_to help_request.title, help_request
+    %ul.facts
+      - help_request.barriers.each do |b|
+        %li= Barrier::LABELS[b]
+    %p.note #{help_request.user.nickname}さん／#{count.zero? ? "提案を待っています" : "提案が#{count}件"}

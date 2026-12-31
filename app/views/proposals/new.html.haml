@@ -1,3 +1,4 @@
+- content_for :title, "提案する"
 %h1 具体的な提案をする
 %p 「#{@help_request.title}」への提案
 = form_with model: [ @help_request, @proposal ], class: "card" do |f|
